@@ -1,21 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/cart_provider.dart';
+import '../models/products_model.dart';
 
 class ProductItem extends StatelessWidget {
-  final Map<String, dynamic> item;
+  final ProductModel product;
 
-  const ProductItem({
-    required this.item,
-    super.key,
-  });
+  const ProductItem({required this.product, super.key});
   @override
   Widget build(BuildContext context) {
-
-    var providerObject = Provider.of<CartProvider>(
-      context,
-      listen: false,
-    );
+    var providerObject = Provider.of<CartProvider>(context, listen: false);
 
     return Card(
       margin: const EdgeInsets.all(10),
@@ -24,31 +18,32 @@ class ProductItem extends StatelessWidget {
         padding: const EdgeInsets.all(10),
         child: Column(
           children: [
-
             Image.network(
-              item["image"],
+              product.image,
               height: 120,
               fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) => Container(
+                height: 120,
+                color: Colors.grey.shade300,
+                child: const Icon(Icons.image, size: 40, color: Colors.grey),
+              ),
             ),
 
             const SizedBox(height: 10),
 
             Text(
-              item["name"],
-              style: const TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-              ),
+              product.name,
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
 
             const SizedBox(height: 5),
 
-            Text(item["description"]),
+            Text(product.description),
 
             const SizedBox(height: 10),
 
             Text(
-              "\$${item["price"]}",
+              "\$${product.price}",
               style: const TextStyle(
                 color: Colors.green,
                 fontWeight: FontWeight.bold,
@@ -60,16 +55,13 @@ class ProductItem extends StatelessWidget {
 
             ElevatedButton(
               onPressed: () async {
-
                 await providerObject.addToCartProvider(
-                  productId: item["id"],
+                  productId: product.id,
                   quantity: 1,
                 );
 
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text("Added Successfully"),
-                  ),
+                  const SnackBar(content: Text("Added Successfully")),
                 );
               },
               child: const Text("Add To Cart"),
@@ -78,6 +70,5 @@ class ProductItem extends StatelessWidget {
         ),
       ),
     );
-
   }
 }

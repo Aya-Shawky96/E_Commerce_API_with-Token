@@ -8,46 +8,33 @@ class CartPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
-    var providerObject = Provider.of<CartProvider>(
-      context,
-      listen: false,
-    );
+    var providerObject = Provider.of<CartProvider>(context, listen: false);
 
     return Scaffold(
       appBar: AppBar(
         title: const Text(
           "Your Cart",
-          style: TextStyle(
-            color: Colors.white,
-            fontWeight: FontWeight.bold,
-          ),
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
         ),
-        backgroundColor: Colors.teal,
+        backgroundColor: const Color(0xFF123B63),
+        foregroundColor: Colors.white,
         centerTitle: true,
       ),
 
       body: Consumer<CartProvider>(
         builder: (context, cartProvider, child) {
+          final cartItems = cartProvider.cartModel?.cartItems;
 
-          final cart = cartProvider.cartModel?.products;
-
-          if (cart == null) {
-
+          if (cartItems == null) {
             providerObject.getCartProvider();
 
-            return const Center(
-              child: CircularProgressIndicator(),
-            );
+            return const Center(child: CircularProgressIndicator());
           }
 
           return ListView.builder(
-            itemCount: cart.length,
+            itemCount: cartItems.length,
             itemBuilder: (context, index) {
-
-              return CartItem(
-                item: cart[index],
-              );
+              return CartItem(cartItem: cartItems[index]);
             },
           );
         },
