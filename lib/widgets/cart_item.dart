@@ -2,14 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../providers/cart_provider.dart';
+import '../models/cart_model.dart';
 
 class CartItem extends StatelessWidget {
-  final Map<String, dynamic> item;
+  final CartItemModel cartItem;
 
-  const CartItem({
-    required this.item,
-    super.key,
-  });
+  const CartItem({required this.cartItem, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -18,31 +16,34 @@ class CartItem extends StatelessWidget {
       elevation: 8,
       child: ListTile(
         leading: Image.network(
-          item["image"],
+          cartItem.image,
           width: 60,
           height: 60,
           fit: BoxFit.cover,
+          errorBuilder: (context, error, stackTrace) => Container(
+            width: 60,
+            height: 60,
+            color: Colors.grey.shade300,
+            child: const Icon(Icons.image, size: 30, color: Colors.grey),
+          ),
         ),
 
         title: Text(
-          item["name"],
+          cartItem.name,
           style: const TextStyle(fontWeight: FontWeight.bold),
         ),
 
-        subtitle: Text(
-          "\$${item["price"]}",
-        ),
+        subtitle: Text("\$${cartItem.price}"),
 
         trailing: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-
             IconButton(
               onPressed: () {
-                if (item["quantity"] > 1) {
+                if (cartItem.quantity > 1) {
                   context.read<CartProvider>().updateCartProvider(
-                    id: item["id"],
-                    quantity: item["quantity"] - 1,
+                    cartItemId: cartItem.id,
+                    quantity: cartItem.quantity - 1,
                   );
                 }
               },
@@ -50,18 +51,15 @@ class CartItem extends StatelessWidget {
             ),
 
             Text(
-              "${item["quantity"]}",
-              style: const TextStyle(
-                fontWeight: FontWeight.bold,
-                fontSize: 18,
-              ),
+              "${cartItem.quantity}",
+              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
             ),
 
             IconButton(
               onPressed: () {
                 context.read<CartProvider>().updateCartProvider(
-                  id: item["id"],
-                  quantity: item["quantity"] + 1,
+                  cartItemId: cartItem.id,
+                  quantity: cartItem.quantity + 1,
                 );
               },
               icon: const Icon(Icons.add),
@@ -69,14 +67,9 @@ class CartItem extends StatelessWidget {
 
             IconButton(
               onPressed: () {
-                context.read<CartProvider>().deleteCartProvider(
-                  item["id"],
-                );
+                context.read<CartProvider>().deleteCartProvider(cartItem.id);
               },
-              icon: const Icon(
-                Icons.delete,
-                color: Colors.red,
-              ),
+              icon: const Icon(Icons.delete, color: Colors.red),
             ),
           ],
         ),

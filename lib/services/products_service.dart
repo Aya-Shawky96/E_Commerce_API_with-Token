@@ -1,16 +1,19 @@
 import 'package:dio/dio.dart';
-import '../models/products_model.dart';
+import '../models/product_model.dart';
 
 class ProductServices {
   static Dio dio = Dio();
+  static const String baseUrl = "https://e-shoppingapi.runasp.net/api";
 
   static Future<ProductsModel> getProducts() async {
-    Response response = await dio.get(
-      "https://e-shoppingapi.runasp.net/api/products",
-    );
+    try {
+      Response response = await dio.get("$baseUrl/products");
 
-    print(response.data);
-
-    return ProductsModel.fromJson(response.data);
+      return ProductsModel.fromJson(response.data);
+    } on DioException catch (dioError) {
+      throw Exception("Dio Error: ${dioError.message}");
+    } catch (error) {
+      throw Exception("Other error: ${error.toString()}");
+    }
   }
 }

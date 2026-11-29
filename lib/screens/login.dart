@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/registeration_provider.dart';
 import '../widgets/custom_text_field.dart';
-import 'products.dart';
+import 'home_page.dart';
 
 class LoginScreen extends StatelessWidget {
   TextEditingController emailController = TextEditingController();
