@@ -8,7 +8,7 @@ class CartPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var providerObject = Provider.of<CartProvider>(context, listen: false);
+    var providerObject = context.read<CartProvider>();
 
     return Scaffold(
       appBar: AppBar(

@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
+import 'package:e_shopping_api/models/cart_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../models/cart_model.dart';
 
 class CartServices {
   static Dio dio = Dio();

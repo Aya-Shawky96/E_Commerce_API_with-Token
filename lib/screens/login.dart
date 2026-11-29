@@ -13,7 +13,10 @@ class LoginScreen extends StatelessWidget {
   LoginScreen({super.key});
   @override
   Widget build(BuildContext context) {
-    var registrationProviderObject = Provider.of<RegistrationProvider>(context, listen: false,);
+    var registrationProviderObject = Provider.of<RegistrationProvider>(
+      context,
+      listen: false,
+    );
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -25,35 +28,25 @@ class LoginScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-
                 const SizedBox(height: 20),
 
                 // Login Image
                 Center(
-                  child: Image.asset(
-                    "assets/loginimage.jpg",
-                    height: 220,
-                  ),
+                  child: Image.asset("assets/loginimage.jpg", height: 220),
                 ),
 
                 const SizedBox(height: 20),
 
                 const Text(
                   "Login",
-                  style: TextStyle(
-                    fontSize: 38,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: TextStyle(fontSize: 38, fontWeight: FontWeight.bold),
                 ),
 
                 const SizedBox(height: 5),
 
                 Text(
                   "Please Sign In to continue.",
-                  style: TextStyle(
-                    color: Colors.grey.shade600,
-                    fontSize: 16,
-                  ),
+                  style: TextStyle(color: Colors.grey.shade600, fontSize: 16),
                 ),
 
                 const SizedBox(height: 35),
@@ -105,22 +98,31 @@ class LoginScreen extends StatelessWidget {
                       elevation: 0,
                     ),
                     onPressed: () async {
-
                       if (formKey.currentState!.validate()) {
-                        await registrationProviderObject.loginDataProvider(
-                          email: emailController.text,
-                          password: passwordController.text,
-                        );
+                        bool success = await registrationProviderObject
+                            .loginDataProvider(
+                              email: emailController.text,
+                              password: passwordController.text,
+                            );
 
                         ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text(registrationProviderObject.registrationModel?.message ?? "",),),
+                          SnackBar(
+                            content: Text(
+                              registrationProviderObject
+                                      .registrationModel
+                                      ?.message ??
+                                  "",
+                            ),
+                            backgroundColor: success
+                                ? Colors.blueGrey
+                                : Colors.redAccent,
+                          ),
                         );
 
-                        if (registrationProviderObject.registrationModel?.status == true)
-                        {
+                        if (success) {
                           Navigator.pushReplacement(
                             context,
-                            MaterialPageRoute(builder: (_) => HomePage(),),
+                            MaterialPageRoute(builder: (_) => HomePage()),
                           );
                         }
                       }
@@ -145,17 +147,13 @@ class LoginScreen extends StatelessWidget {
                     children: [
                       const Text(
                         "Don't have account? ",
-                        style: TextStyle(
-                          color: Colors.grey,
-                        ),
+                        style: TextStyle(color: Colors.grey),
                       ),
                       GestureDetector(
                         onTap: () {
                           Navigator.push(
                             context,
-                            MaterialPageRoute(
-                              builder: (_) => SignUpScreen(),
-                            ),
+                            MaterialPageRoute(builder: (_) => SignUpScreen()),
                           );
                         },
                         child: const Text(

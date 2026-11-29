@@ -132,12 +132,13 @@ class SignUpScreen extends StatelessWidget {
                     ),
                     onPressed: () async {
                       if (formKey.currentState!.validate()) {
-                        await registrationProviderObject.signUpDataProvider(
-                          name: nameController.text,
-                          email: emailController.text,
-                          phone: phoneController.text,
-                          password: passwordController.text,
-                        );
+                        bool success = await registrationProviderObject
+                            .signUpDataProvider(
+                              name: nameController.text,
+                              email: emailController.text,
+                              phone: phoneController.text,
+                              password: passwordController.text,
+                            );
 
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
@@ -147,13 +148,13 @@ class SignUpScreen extends StatelessWidget {
                                       ?.message ??
                                   "",
                             ),
+                            backgroundColor: success
+                                ? Colors.blueGrey
+                                : Colors.redAccent,
                           ),
                         );
 
-                        if (registrationProviderObject
-                                .registrationModel
-                                ?.status ==
-                            true) {
+                        if (success) {
                           Navigator.pushReplacement(
                             context,
                             MaterialPageRoute(builder: (_) => LoginScreen()),

@@ -5,31 +5,31 @@ import '../services/regestration_service.dart';
 class RegistrationProvider extends ChangeNotifier {
   RegistrationModel? registrationModel;
 
-  Future<void> loginDataProvider({
+  Future<bool> loginDataProvider({
     required String email,
     required String password,
   }) async {
-    registrationModel = await RegistrationServices.loginData(
+    final tempModel = await RegistrationServices.loginData(
       email: email,
       password: password,
     );
-
-    notifyListeners();
+    registrationModel = tempModel;
+    return tempModel.status;
   }
 
-  Future<void> signUpDataProvider({
+  Future<bool> signUpDataProvider({
     required String name,
     required String phone,
     required String email,
     required String password,
   }) async {
-    registrationModel = await RegistrationServices.signUpData(
+    final tempModel = await RegistrationServices.signUpData(
       name: name,
       phone: phone,
       email: email,
       password: password,
     );
-
-    notifyListeners();
+    registrationModel = tempModel;
+    return tempModel.status;
   }
 }

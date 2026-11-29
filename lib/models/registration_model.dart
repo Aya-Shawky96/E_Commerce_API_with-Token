@@ -3,11 +3,7 @@ class RegistrationModel {
   String message;
   Map? data;
 
-  RegistrationModel({
-    required this.status,
-    required this.message,
-    this.data,
-  });
+  RegistrationModel({required this.status, required this.message, this.data});
 
   factory RegistrationModel.fromJSon(Map<String, dynamic> json) {
     return RegistrationModel(
