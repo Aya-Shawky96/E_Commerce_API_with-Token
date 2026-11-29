@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../providers/cart_provider.dart';
-import '../models/products_model.dart';
+import '../models/cart_model.dart';
 
 class CartItem extends StatelessWidget {
   final CartItemModel cartItem;
