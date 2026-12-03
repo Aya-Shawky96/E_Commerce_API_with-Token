@@ -9,7 +9,7 @@ class RegistrationModel {
     return RegistrationModel(
       status: json["status"],
       message: json["message"],
-      data: json["data"],
+      data: json["data"] ?? {},
     );
   }
 }

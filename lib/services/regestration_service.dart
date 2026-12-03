@@ -18,13 +18,17 @@ class RegistrationServices {
 
       RegistrationModel model = RegistrationModel.fromJSon(response.data);
 
-      SharedPreferences prefs = await SharedPreferences.getInstance();
+      if (model.status) {
+        SharedPreferences prefs = await SharedPreferences.getInstance();
 
-      await prefs.setString("token", model.data!["token"]); // i want only token
-      // await prefs.setInt("id", model.data!["id"]);
-      // await prefs.setString("name", model.data!["name"]);
-      // await prefs.setString("email", model.data!["email"]);
-
+        await prefs.setString(
+          "token",
+          model.data!["token"],
+        ); // i want only token
+        // await prefs.setInt("id", model.data!["id"]);
+        // await prefs.setString("name", model.data!["name"]);
+        // await prefs.setString("email", model.data!["email"]);
+      }
       return model;
     } on DioException catch (dioError) {
       throw Exception("Dio Error: ${dioError.message}");
